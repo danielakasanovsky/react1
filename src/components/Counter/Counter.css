@@ -1,0 +1,108 @@
+.counter {
+  --bg-start: #ffffff;
+  --bg-end: #f3f7ff;
+  --accent: #6366f1;
+  --accent-2: #8b5cf6;
+  --muted: #6b7280;
+
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  border-radius: 14px;
+  padding: 20px 22px;
+  width: min(420px, 92%);
+  margin: 18px auto;
+  box-shadow: 0 8px 24px rgba(99,102,241,0.08), 0 2px 6px rgba(15,23,42,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+  color: #051129;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.counter:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(99,102,241,0.12), 0 6px 18px rgba(2,6,23,0.06);
+}
+
+.counter h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.counter .count-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.counter .controls {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.counter button {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+}
+
+.counter button:focus {
+  outline: 3px solid rgba(99,102,241,0.18);
+  outline-offset: 2px;
+}
+
+.counter button:first-of-type {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: white;
+}
+
+.counter button:last-of-type {
+  background: transparent;
+  color: var(--accent-2);
+  border: 1px solid rgba(139,92,246,0.12);
+}
+
+.counter button:active {
+  transform: translateY(1px);
+  opacity: 0.98;
+}
+
+@media (max-width: 420px) {
+  .counter {
+    padding: 14px 16px;
+  }
+  .counter h2 {
+    font-size: 1rem;
+  }
+  .counter .count-value {
+    font-size: 1.25rem;
+  }
+  .counter button {
+    padding: 9px 12px;
+    border-radius: 9px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .counter {
+    --bg-start: #071029;
+    --bg-end: #071a2b;
+    color: #e6eef9;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  }
+  .counter button:last-of-type {
+    border-color: rgba(139,92,246,0.2);
+  }
+}
